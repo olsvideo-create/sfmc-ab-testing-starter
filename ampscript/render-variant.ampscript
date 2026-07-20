@@ -1,0 +1,36 @@
+%%[
+VAR @firstName, @variant, @headline, @ctaLabel, @ctaUrl
+
+SET @firstName = AttributeValue("FirstName")
+SET @variant = Uppercase(AttributeValue("TestVariant"))
+SET @ctaUrl = "https://example.com/get-started"
+
+IF Empty(@firstName) THEN
+  SET @firstName = "there"
+ENDIF
+
+IF @variant == "B" THEN
+  SET @headline = Concat("A simpler way to move forward, ", @firstName)
+  SET @ctaLabel = "See the benefits"
+ELSE
+  SET @variant = "A"
+  SET @headline = Concat("Ready to get started, ", @firstName, "?")
+  SET @ctaLabel = "Get started"
+ENDIF
+]%%
+
+<h1 style="margin:0 0 16px;font:700 28px/1.2 Arial,sans-serif;color:#17324d;">
+  %%=v(@headline)=%%
+</h1>
+
+<p style="margin:0 0 24px;font:16px/1.6 Arial,sans-serif;color:#445466;">
+  Explore a clear next step designed to save time and make the decision easier.
+</p>
+
+<a
+  href="%%=RedirectTo(@ctaUrl)=%%"
+  alias="primary-cta-%%=v(@variant)=%%"
+  style="display:inline-block;padding:14px 22px;border-radius:6px;background:#1f4d78;color:#ffffff;font:700 16px Arial,sans-serif;text-decoration:none;"
+>
+  %%=v(@ctaLabel)=%%
+</a>
